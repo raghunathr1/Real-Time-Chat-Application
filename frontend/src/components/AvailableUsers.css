@@ -1,0 +1,174 @@
+
+/* Available Users Container */
+.available-users,
+.available-users-container {
+  width: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Users List */
+.available-users-list,
+.available-user-list,
+.users-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+/* User Item */
+.available-user-item,
+.available-user-card,
+.user-list-item {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 10px;
+
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  border: none;
+  border-radius: 9px;
+
+  background: #ffffff;
+  color: #1f2937;
+
+  text-align: left;
+  transition: background 0.2s ease;
+}
+
+.available-user-item:hover,
+.available-user-card:hover,
+.user-list-item:hover {
+  background: #f1f5f9;
+}
+
+/* User Avatar */
+.available-user-avatar,
+.user-avatar {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  background: #dbeafe;
+  color: #1d4ed8;
+
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* User Information */
+.available-user-info,
+.available-user-details,
+.user-info {
+  flex: 1;
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.available-user-name,
+.user-name {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  color: #1f2937;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.available-user-status,
+.user-status {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.available-user-status.online,
+.user-status.online {
+  color: #16a34a;
+}
+
+/* Start Chat Button */
+.available-user-action,
+.start-chat-button,
+.select-user-button {
+  min-height: 32px;
+  padding: 0 11px;
+
+  flex-shrink: 0;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
+  border: none;
+  border-radius: 7px;
+
+  background: #eff6ff;
+  color: #2563eb;
+
+  font-size: 11px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.available-user-action:hover,
+.start-chat-button:hover,
+.select-user-button:hover {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+/* Empty and Loading States */
+.available-users-empty,
+.available-users-loading,
+.no-available-users {
+  padding: 25px 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #94a3b8;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .available-user-item,
+  .available-user-card,
+  .user-list-item {
+    padding: 10px 8px;
+    gap: 9px;
+  }
+
+  .available-user-avatar,
+  .user-avatar {
+    width: 39px;
+    height: 39px;
+    flex-basis: 39px;
+  }
+
+  .available-user-action,
+  .start-chat-button,
+  .select-user-button {
+    padding: 0 8px;
+    font-size: 10px;
+  }
+}

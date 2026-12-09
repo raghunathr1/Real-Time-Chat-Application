@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment variables - NEVER UPLOAD
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Allow example env files only
+!.env.example
+!**/.env.example
+
+# Build files
+dist/
+**/dist/
+build/
+**/build/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Uploads
+backend/uploads/
+
+# Deployment cache
+.vercel/

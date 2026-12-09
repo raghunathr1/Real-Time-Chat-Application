@@ -1,0 +1,444 @@
+.gi {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  padding: 15px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(4px);
+}
+
+.gbox {
+  width: 100%;
+  max-width: 440px;
+  max-height: 90vh;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 20px 55px rgba(15, 23, 42, 0.2);
+}
+
+.gh {
+  min-height: 59px;
+  padding: 14px 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.ght {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #2563eb;
+}
+
+.ght h2 {
+  margin: 0;
+  color: #1e293b;
+  font-size: 15px;
+}
+
+.gx,
+.gpanel-head button {
+  width: 32px;
+  height: 32px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 8px;
+  background: #f1f5f9;
+  color: #64748b;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.gx:hover,
+.gpanel-head button:hover {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.gbody {
+  padding: 18px;
+  overflow-y: auto;
+}
+
+.gloading {
+  padding: 50px 15px;
+  color: #64748b;
+  text-align: center;
+  font-size: 13px;
+}
+
+.gprofile {
+  padding: 5px 0 20px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.gpic {
+  width: 68px;
+  height: 68px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+  border-radius: 19px;
+  background: #eff6ff;
+  color: #2563eb;
+  font-size: 29px;
+}
+
+.gpic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gprofile h3 {
+  margin: 5px 0 0;
+  color: #1e293b;
+  font-size: 17px;
+}
+
+.gprofile > span {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.gsection {
+  margin-top: 19px;
+}
+
+.gsection h4 {
+  margin: 0 0 10px;
+
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  color: #475569;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.gsection h4 svg {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.gsection-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.gsection-head > span {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.gmember {
+  min-height: 55px;
+  padding: 7px 9px;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  border-radius: 9px;
+  background: #f8fafc;
+  margin-bottom: 5px;
+}
+
+.gmember.admin {
+  border: 1px solid #dbeafe;
+  background: #eff6ff;
+}
+
+.gavatar {
+  width: 35px;
+  height: 35px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  background: #dbeafe;
+  color: #2563eb;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.gminfo {
+  flex: 1;
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.gminfo strong {
+  overflow: hidden;
+  color: #334155;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gminfo small {
+  color: #94a3b8;
+  font-size: 10px;
+}
+
+.gminfo small.online {
+  color: #16a34a;
+}
+
+.grole {
+  padding: 5px 8px;
+  border-radius: 20px;
+  background: #dbeafe;
+  color: #2563eb;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.gadd-area {
+  margin-top: 17px;
+}
+
+.gadd {
+  width: 100%;
+  min-height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  border: 1px solid #bfdbfe;
+  border-radius: 9px;
+  background: #eff6ff;
+  color: #2563eb;
+
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.gadd:hover {
+  background: #2563eb;
+  color: #fff;
+}
+
+.gpanel {
+  padding: 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 11px;
+  background: #fff;
+}
+
+.gpanel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.gpanel-head strong {
+  color: #334155;
+  font-size: 12px;
+}
+
+.gpanel-head button {
+  width: 27px;
+  height: 27px;
+}
+
+.gsearch {
+  height: 37px;
+  padding: 0 10px;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  color: #94a3b8;
+  background: #f8fafc;
+}
+
+.gsearch input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #334155;
+  font-size: 11px;
+}
+
+.gusers {
+  max-height: 180px;
+  margin-top: 8px;
+  overflow-y: auto;
+}
+
+.guser {
+  width: 100%;
+  padding: 7px;
+
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+}
+
+.guser:hover,
+.guser.selected {
+  background: #eff6ff;
+  border-color: #dbeafe;
+}
+
+.gcheck {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 12px;
+}
+
+.guser.selected .gcheck {
+  border-color: #2563eb;
+  background: #2563eb;
+}
+
+.gempty {
+  padding: 15px 5px;
+  color: #94a3b8;
+  font-size: 11px;
+  text-align: center;
+}
+
+.gadd-actions {
+  margin-top: 10px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.gadd-actions > span {
+  color: #64748b;
+  font-size: 10px;
+}
+
+.gsubmit {
+  min-height: 34px;
+  padding: 0 12px;
+
+  border: none;
+  border-radius: 7px;
+  background: #2563eb;
+  color: #fff;
+
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.gsubmit:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.gsubmit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.gnotice {
+  margin: 13px 0 0;
+  color: #94a3b8;
+  font-size: 10px;
+  text-align: center;
+}
+
+.gfoot {
+  padding: 12px 18px;
+  display: flex;
+  justify-content: flex-end;
+  border-top: 1px solid #e5e7eb;
+}
+
+.gfoot button {
+  min-height: 35px;
+  padding: 0 16px;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #fff;
+  color: #64748b;
+
+  font-size: 11px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.gfoot button:hover {
+  background: #f8fafc;
+}
+
+@media (max-width: 480px) {
+  .gi {
+    padding: 10px;
+  }
+
+  .gbox {
+    max-height: 94vh;
+  }
+
+  .gbody {
+    padding: 14px;
+  }
+}

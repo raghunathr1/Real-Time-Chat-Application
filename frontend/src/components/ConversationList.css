@@ -1,0 +1,292 @@
+.conversation-list {
+  width: 100%;
+  min-height: 0;
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  padding: 5px 9px 12px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Chat Item */
+
+.conversation-item {
+  width: 100%;
+  min-width: 0;
+  min-height: 68px;
+  padding: 10px;
+
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: #ffffff;
+  color: #1e293b;
+
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.conversation-item:hover {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+.conversation-item.selected {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+}
+
+/* Avatar */
+
+.conversation-avatar {
+  width: 43px;
+  height: 43px;
+  flex: 0 0 43px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  background: #dbeafe;
+  color: #2563eb;
+
+  font-size: 16px;
+  font-weight: 750;
+}
+
+/* Details */
+
+.conversation-details {
+  flex: 1;
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.conversation-top,
+.conversation-bottom {
+  width: 100%;
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.conversation-top strong {
+  overflow: hidden;
+
+  color: #1e293b;
+  font-size: 13px;
+  font-weight: 700;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.conversation-time {
+  flex-shrink: 0;
+  color: #94a3b8;
+  font-size: 10px;
+}
+
+/* Last Message */
+
+.conversation-last-message {
+  min-width: 0;
+  overflow: hidden;
+
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: 400;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.conversation-last-message.unread-message {
+  color: #334155;
+  font-weight: 650;
+}
+
+/* Unread Badge */
+
+.unread-count-badge {
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 20px;
+  background: #2563eb;
+  color: #ffffff;
+
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* Empty and Loading */
+
+.conversation-empty {
+  min-height: 170px;
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  color: #94a3b8;
+  text-align: center;
+  padding: 20px 12px;
+}
+
+.conversation-empty svg {
+  color: #cbd5e1;
+}
+
+.conversation-empty p {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.conversation-empty span {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+/* Scrollbar */
+
+.conversation-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.conversation-list::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+  background: #cbd5e1;
+}
+
+.conversation-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+  .conversation-list {
+    padding: 5px 7px 10px;
+  }
+
+  .conversation-item {
+    min-height: 64px;
+    padding: 8px;
+    gap: 9px;
+  }
+
+  .conversation-avatar {
+    width: 39px;
+    height: 39px;
+    flex-basis: 39px;
+  }
+}
+
+/* Sidebar Tabs Fix */
+
+.users-sidebar .side-tabs {
+  width: 100%;
+  min-height: 58px;
+  padding: 10px 12px;
+
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.users-sidebar .side-tab {
+  min-width: 0;
+  min-height: 38px;
+  flex: 1;
+  padding: 0 10px;
+
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  appearance: none;
+  -webkit-appearance: none;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+
+  background: #f8fafc;
+  color: #64748b;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.users-sidebar .side-tab svg {
+  flex-shrink: 0;
+  font-size: 15px;
+}
+
+.users-sidebar .side-tab:hover {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #2563eb;
+}
+
+.users-sidebar .side-tab.active {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #2563eb;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.08);
+}
+
+.users-sidebar .side-tab small {
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 20px;
+  background: #e2e8f0;
+  color: #64748b;
+  font-size: 10px;
+}
+
+.users-sidebar .side-tab.active small {
+  background: #dbeafe;
+  color: #2563eb;
+}

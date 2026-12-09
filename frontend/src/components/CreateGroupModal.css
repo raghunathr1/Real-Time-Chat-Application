@@ -1,0 +1,385 @@
+.create-group-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(4px);
+}
+
+/* Modal */
+.create-group-modal {
+  width: 100%;
+  max-width: 460px;
+  max-height: 90vh;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+  background: #ffffff;
+  border-radius: 16px;
+
+  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.2);
+}
+
+/* Header */
+.create-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding: 20px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.create-group-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.create-group-icon {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 12px;
+  background: #eff6ff;
+  color: #2563eb;
+  font-size: 20px;
+}
+
+.create-group-heading h2 {
+  margin: 0;
+  color: #1e293b;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.create-group-heading p {
+  margin: 5px 0 0;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.create-group-close {
+  width: 34px;
+  height: 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 9px;
+  background: #f1f5f9;
+  color: #64748b;
+
+  font-size: 17px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.create-group-close:hover:not(:disabled) {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+/* Body */
+.create-group-body {
+  padding: 20px;
+  overflow-y: auto;
+}
+
+/* Group Name */
+.create-group-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 23px;
+}
+
+.create-group-field label,
+.create-group-members-heading h3 {
+  color: #334155;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.create-group-field input {
+  width: 100%;
+  height: 43px;
+  padding: 0 12px;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  outline: none;
+
+  color: #1e293b;
+  background: #ffffff;
+  font-size: 13px;
+
+  transition: 0.2s ease;
+}
+
+.create-group-field input:focus {
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.09);
+}
+
+.create-group-hint {
+  color: #94a3b8;
+  font-size: 10px;
+}
+
+/* Members Heading */
+.create-group-members-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.create-group-members-heading h3 {
+  margin: 0;
+}
+
+.create-group-members-heading p {
+  margin: 5px 0 0;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.selected-member-count {
+  padding: 6px 9px;
+  border-radius: 20px;
+  background: #eff6ff;
+  color: #2563eb;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Search */
+.create-group-search {
+  height: 40px;
+  padding: 0 11px;
+
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+
+  color: #94a3b8;
+  background: #f8fafc;
+}
+
+.create-group-search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+
+  background: transparent;
+  color: #334155;
+  font-size: 12px;
+}
+
+.create-group-search button {
+  display: flex;
+  border: none;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+}
+
+/* Users */
+.create-group-users {
+  max-height: 245px;
+  overflow-y: auto;
+  margin-top: 10px;
+}
+
+.create-group-user {
+  width: 100%;
+  padding: 10px 9px;
+
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: #ffffff;
+
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.create-group-user:hover {
+  background: #f8fafc;
+}
+
+.create-group-user.selected {
+  border-color: #bfdbfe;
+  background: #eff6ff;
+}
+
+.create-group-user-avatar {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  background: #dbeafe;
+  color: #2563eb;
+
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.create-group-user-info {
+  flex: 1;
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.create-group-user-info span {
+  color: #334155;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.create-group-user-info small {
+  color: #94a3b8;
+  font-size: 10px;
+}
+
+.create-group-user-info small.online {
+  color: #16a34a;
+}
+
+.create-group-checkbox {
+  width: 21px;
+  height: 21px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #ffffff;
+  font-size: 13px;
+}
+
+.create-group-user.selected .create-group-checkbox {
+  border-color: #2563eb;
+  background: #2563eb;
+}
+
+.create-group-empty {
+  padding: 25px 10px;
+  color: #94a3b8;
+  font-size: 12px;
+  text-align: center;
+}
+
+.create-group-validation {
+  margin: 12px 0 0;
+  color: #d97706;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* Footer */
+.create-group-footer {
+  padding: 15px 20px;
+
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+
+  border-top: 1px solid #e2e8f0;
+  background: #ffffff;
+}
+
+.create-group-footer button {
+  min-height: 38px;
+  padding: 0 15px;
+
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.create-group-cancel {
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #64748b;
+}
+
+.create-group-cancel:hover:not(:disabled) {
+  background: #f1f5f9;
+}
+
+.create-group-submit {
+  border: 1px solid #2563eb;
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.create-group-submit:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.create-group-footer button:disabled,
+.create-group-close:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .create-group-overlay {
+    padding: 12px;
+  }
+
+  .create-group-header,
+  .create-group-body {
+    padding: 15px;
+  }
+
+  .create-group-heading h2 {
+    font-size: 15px;
+  }
+
+  .create-group-footer {
+    padding: 12px 15px;
+  }
+}
