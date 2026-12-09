@@ -1,6 +1,7 @@
 import axios from "axios";
 
-const API_URL = "http://localhost:5000/api";
+const API_URL =
+  import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 const api = axios.create({
   baseURL: API_URL,
@@ -14,7 +15,7 @@ export const getAuthToken = () => {
   );
 };
 
-// Automatically attach JWT token to every request
+// Attach JWT token and handle FormData
 api.interceptors.request.use(
   (config) => {
     const token = getAuthToken();
@@ -38,9 +39,7 @@ api.interceptors.request.use(
 
     return config;
   },
-  (error) => {
-    return Promise.reject(error);
-  }
+  (error) => Promise.reject(error)
 );
 
 // Handle API errors

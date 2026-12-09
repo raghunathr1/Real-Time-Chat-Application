@@ -1,8 +1,8 @@
-
 import { io } from "socket.io-client";
 import { getAuthToken } from "./api";
 
-const SOCKET_URL = "http://localhost:5000";
+const SOCKET_URL =
+  import.meta.env.VITE_SOCKET_URL || "http://localhost:5000";
 
 let socket = null;
 
@@ -18,7 +18,7 @@ export const connectSocket = (token = getAuthToken()) => {
     return socket;
   }
 
-  // Disconnect old socket if token changed
+  // Disconnect old socket if needed
   if (socket) {
     socket.disconnect();
     socket = null;
