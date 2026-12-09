@@ -112,7 +112,12 @@ const loginUser = async (req, res) => {
       username: normalizedUsername,
     });
 
+    console.log("[LOGIN DEBUG] Database:", User.db.name);
+    console.log("[LOGIN DEBUG] User found:", Boolean(user));
+
     if (!user) {
+      console.log("[LOGIN DEBUG] Account not found in connected database");
+
       return res.status(401).json({
         success: false,
         message: "Invalid username or password",
@@ -124,6 +129,8 @@ const loginUser = async (req, res) => {
       user.password
     );
 
+    console.log("[LOGIN DEBUG] Password matched:", isPasswordValid);
+
     if (!isPasswordValid) {
       return res.status(401).json({
         success: false,
@@ -132,6 +139,8 @@ const loginUser = async (req, res) => {
     }
 
     const token = generateToken(user._id);
+
+    console.log("[LOGIN DEBUG] Login successful");
 
     return res.status(200).json({
       success: true,
@@ -151,7 +160,6 @@ const loginUser = async (req, res) => {
     });
   }
 };
-
 module.exports = {
   registerUser,
   loginUser,
