@@ -3,11 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { FiLogOut, FiBell, FiWifi, FiWifiOff } from "react-icons/fi";
 
 import api from "../services/api";
-import {
-  connectSocket,
-  getSocket,
-  disconnectSocket,
-} from "../services/socket";
+import { connectSocket, getSocket, disconnectSocket } from "../services/socket";
 import {
   requestNotificationPermission,
   showNotification,
@@ -24,11 +20,7 @@ import "./Dashboard.css";
 const PAGE_SIZE = 30;
 const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
 
-const ALLOWED_IMAGE_TYPES = [
-  "image/jpeg",
-  "image/png",
-  "image/webp",
-];
+const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
 const getId = (value) => {
   if (!value) return "";
@@ -113,9 +105,12 @@ function Dashboard() {
     selectedGroupRef.current = selectedGroup;
   }, [selectedGroup]);
 
-  const fetchConversations = useCallback(async () => {
+  // Fetch conversations without showing loader during background updates
+  const fetchConversations = useCallback(async (silent = false) => {
     try {
-      setConversationsLoading(true);
+      if (!silent) {
+        setConversationsLoading(true);
+      }
 
       const res = await api.get("/messages/conversations");
 
@@ -124,7 +119,9 @@ function Dashboard() {
       console.error("Conversations:", err);
       setError(err.response?.data?.message || "Unable to load chats.");
     } finally {
-      setConversationsLoading(false);
+      if (!silent) {
+        setConversationsLoading(false);
+      }
     }
   }, []);
 
@@ -153,9 +150,7 @@ function Dashboard() {
       const res = await api.get("/users");
       const data = res.data?.users || [];
 
-      setAvailableUsers(
-        data.filter((item) => getId(item) !== userRef.current)
-      );
+      setAvailableUsers(data.filter((item) => getId(item) !== userRef.current));
     } catch (err) {
       console.error("Users:", err);
       setError(err.response?.data?.message || "Unable to load users.");
@@ -164,6 +159,7 @@ function Dashboard() {
     }
   }, []);
 
+  // Fetch private messages
   const fetchMessages = useCallback(
     async (userId, cursor = null, append = false) => {
       if (!userId) return [];
@@ -196,7 +192,7 @@ function Dashboard() {
         });
 
         setHasMoreMessages(
-          Boolean(pagination?.hasMore ?? data.length === PAGE_SIZE)
+          Boolean(pagination?.hasMore ?? data.length === PAGE_SIZE),
         );
 
         setNextCursor(pagination?.nextCursor || null);
@@ -211,9 +207,10 @@ function Dashboard() {
         setOlderLoading(false);
       }
     },
-    []
+    [],
   );
 
+  // Fetch group messages
   const fetchGroupMessages = useCallback(
     async (groupId, cursor = null, append = false) => {
       if (!groupId) return [];
@@ -250,7 +247,7 @@ function Dashboard() {
         });
 
         setHasMoreMessages(
-          Boolean(pagination?.hasMore ?? data.length === PAGE_SIZE)
+          Boolean(pagination?.hasMore ?? data.length === PAGE_SIZE),
         );
 
         setNextCursor(pagination?.nextCursor || null);
@@ -276,7 +273,7 @@ function Dashboard() {
       } catch (err) {
         console.error("Group messages:", err);
         setError(
-          err.response?.data?.message || "Unable to load group messages."
+          err.response?.data?.message || "Unable to load group messages.",
         );
         return [];
       } finally {
@@ -284,9 +281,10 @@ function Dashboard() {
         setOlderLoading(false);
       }
     },
-    []
+    [],
   );
 
+  // Mark private messages as read
   const markRead = useCallback((senderId) => {
     const socket = socketRef.current || getSocket();
 
@@ -295,6 +293,7 @@ function Dashboard() {
     }
   }, []);
 
+  // Mark private messages as delivered
   const markDelivered = useCallback((messageId) => {
     const socket = socketRef.current || getSocket();
 
@@ -303,6 +302,7 @@ function Dashboard() {
     }
   }, []);
 
+  // Mark group messages as read
   const markGroupRead = useCallback((groupId) => {
     const socket = socketRef.current || getSocket();
 
@@ -311,6 +311,7 @@ function Dashboard() {
     }
   }, []);
 
+  // Mark group messages as delivered
   const markGroupDelivered = useCallback((messageId) => {
     const socket = socketRef.current || getSocket();
 
@@ -319,6 +320,7 @@ function Dashboard() {
     }
   }, []);
 
+  // Handle private messages
   const handlePrivateMessage = useCallback(
     (message) => {
       if (!message) return;
@@ -330,8 +332,7 @@ function Dashboard() {
       const otherId = incoming ? senderId : receiverId;
 
       const active =
-        !selectedGroupRef.current &&
-        getId(selectedUserRef.current) === otherId;
+        !selectedGroupRef.current && getId(selectedUserRef.current) === otherId;
 
       if (active) {
         setMessages((previous) => addMessage(previous, message));
@@ -348,9 +349,10 @@ function Dashboard() {
         });
       }
 
-      fetchConversations();
+      // Background update: do not show conversation loading screen
+      fetchConversations(true);
     },
-    [fetchConversations, markDelivered, markRead]
+    [fetchConversations, markDelivered, markRead],
   );
 
   // Handle group messages and unread counts
@@ -371,7 +373,9 @@ function Dashboard() {
         processedGroupMessagesRef.current.add(messageId);
 
         if (processedGroupMessagesRef.current.size > 1000) {
-          const firstId = processedGroupMessagesRef.current.values().next().value;
+          const firstId = processedGroupMessagesRef.current
+            .values()
+            .next().value;
           processedGroupMessagesRef.current.delete(firstId);
         }
       }
@@ -402,13 +406,14 @@ function Dashboard() {
             ...group,
             lastMessage: message,
             lastMessageAt: message.createdAt,
-            unreadCount: active && incoming
-              ? 0
-              : shouldIncrement
-                ? currentUnread + 1
-                : currentUnread,
+            unreadCount:
+              active && incoming
+                ? 0
+                : shouldIncrement
+                  ? currentUnread + 1
+                  : currentUnread,
           };
-        })
+        }),
       );
 
       if (active && incoming) {
@@ -427,9 +432,10 @@ function Dashboard() {
         });
       }
     },
-    [markGroupDelivered, markGroupRead]
+    [markGroupDelivered, markGroupRead],
   );
 
+  // Initialize dashboard and socket
   useEffect(() => {
     let active = true;
     let socket;
@@ -447,10 +453,7 @@ function Dashboard() {
         setUser(currentUser);
         userRef.current = getId(currentUser);
 
-        await Promise.all([
-          fetchConversations(),
-          fetchGroups(),
-        ]);
+        await Promise.all([fetchConversations(), fetchGroups()]);
 
         if (!active) return;
 
@@ -482,6 +485,7 @@ function Dashboard() {
           if (active) handleGroupMessage(message);
         };
 
+        // Update online and offline status
         const onStatus = ({ userId, isOnline, lastSeen }) => {
           if (!active) return;
 
@@ -502,14 +506,14 @@ function Dashboard() {
               return getId(person) === id
                 ? { ...item, user: updateUser(person) }
                 : item;
-            })
+            }),
           );
 
           setGroups((prev) =>
             prev.map((group) => ({
               ...group,
               members: (group.members || []).map(updateUser),
-            }))
+            })),
           );
 
           setSelectedGroup((prev) =>
@@ -518,10 +522,11 @@ function Dashboard() {
                   ...prev,
                   members: (prev.members || []).map(updateUser),
                 }
-              : prev
+              : prev,
           );
         };
 
+        // Private typing indicator
         const onPrivateTyping = ({
           userId,
           username,
@@ -541,12 +546,8 @@ function Dashboard() {
           setTypingUser(isTyping ? username || "User" : null);
         };
 
-        const onGroupTyping = ({
-          groupId,
-          userId,
-          username,
-          isTyping,
-        }) => {
+        // Group typing indicator
+        const onGroupTyping = ({ groupId, userId, username, isTyping }) => {
           if (!active) return;
 
           if (getId(groupId) !== getId(selectedGroupRef.current)) return;
@@ -555,6 +556,7 @@ function Dashboard() {
           setTypingUser(isTyping ? username || "Someone" : null);
         };
 
+        // Private message delivery and read status
         const onMessageStatus = ({ messageId, isDelivered, isRead }) => {
           if (!active) return;
 
@@ -562,8 +564,8 @@ function Dashboard() {
             prev.map((message) =>
               getId(message) === getId(messageId)
                 ? { ...message, isDelivered, isRead }
-                : message
-            )
+                : message,
+            ),
           );
         };
 
@@ -576,11 +578,12 @@ function Dashboard() {
             prev.map((message) =>
               ids.has(getId(message))
                 ? { ...message, isDelivered: true, isRead: true }
-                : message
-            )
+                : message,
+            ),
           );
         };
 
+        // Group message delivery and read status
         const onGroupStatus = ({ messageId, deliveredTo, readBy }) => {
           if (!active) return;
 
@@ -592,8 +595,8 @@ function Dashboard() {
                     deliveredTo: deliveredTo || [],
                     readBy: readBy || [],
                   }
-                : message
-            )
+                : message,
+            ),
           );
         };
 
@@ -614,11 +617,12 @@ function Dashboard() {
                       ]),
                     ],
                   }
-                : message
-            )
+                : message,
+            ),
           );
         };
 
+        // Group created event
         const onGroupCreated = ({ group }) => {
           if (!active || !group) return;
 
@@ -628,6 +632,7 @@ function Dashboard() {
           ]);
         };
 
+        // Group members added event
         const onMembersAdded = ({ group }) => {
           if (!active || !group) return;
 
@@ -638,8 +643,8 @@ function Dashboard() {
                     ...group,
                     unreadCount: Number(item.unreadCount) || 0,
                   }
-                : item
-            )
+                : item,
+            ),
           );
 
           setSelectedGroup((prev) => {
@@ -661,6 +666,7 @@ function Dashboard() {
           }
         };
 
+        // Register socket events
         socket.on("connect", onConnect);
         socket.on("disconnect", onDisconnect);
         socket.on("connect_error", onConnectError);
@@ -707,9 +713,7 @@ function Dashboard() {
         }
 
         if (active) {
-          setError(
-            err.response?.data?.message || "Unable to load dashboard."
-          );
+          setError(err.response?.data?.message || "Unable to load dashboard.");
         }
       } finally {
         if (active) setLoading(false);
@@ -757,6 +761,7 @@ function Dashboard() {
     navigate,
   ]);
 
+  // Select private conversation
   const selectUser = useCallback(
     async (selected) => {
       if (!selected) return;
@@ -789,16 +794,13 @@ function Dashboard() {
         }
       });
 
-      fetchConversations();
+      // Update list silently without showing its loader
+      fetchConversations(true);
     },
-    [
-      fetchMessages,
-      fetchConversations,
-      markDelivered,
-      markRead,
-    ]
+    [fetchMessages, fetchConversations, markDelivered, markRead],
   );
 
+  // Select group conversation
   const selectGroup = useCallback(
     async (group) => {
       if (!group) return;
@@ -814,10 +816,8 @@ function Dashboard() {
 
       setGroups((previous) =>
         previous.map((item) =>
-          getId(item) === getId(group)
-            ? { ...item, unreadCount: 0 }
-            : item
-        )
+          getId(item) === getId(group) ? { ...item, unreadCount: 0 } : item,
+        ),
       );
 
       setMessages([]);
@@ -850,11 +850,7 @@ function Dashboard() {
 
       markGroupRead(groupId);
     },
-    [
-      fetchGroupMessages,
-      markGroupDelivered,
-      markGroupRead,
-    ]
+    [fetchGroupMessages, markGroupDelivered, markGroupRead],
   );
 
   const openNewChat = async () => {
@@ -872,6 +868,7 @@ function Dashboard() {
     await fetchUsers();
   };
 
+  // Create group
   const createGroup = async (payload) => {
     try {
       setCreatingGroup(true);
@@ -902,15 +899,14 @@ function Dashboard() {
       console.error("Create group:", err);
 
       setError(
-        err.response?.data?.message ||
-          err.message ||
-          "Unable to create group."
+        err.response?.data?.message || err.message || "Unable to create group.",
       );
     } finally {
       setCreatingGroup(false);
     }
   };
 
+  // Open group information
   const openGroupInfo = async () => {
     const groupId = getId(selectedGroupRef.current);
 
@@ -941,9 +937,7 @@ function Dashboard() {
       selectedGroupRef.current = updatedGroup;
 
       setGroups((previous) =>
-        previous.map((item) =>
-          getId(item) === groupId ? updatedGroup : item
-        )
+        previous.map((item) => (getId(item) === groupId ? updatedGroup : item)),
       );
     } catch (err) {
       console.error("Group details:", err);
@@ -951,13 +945,14 @@ function Dashboard() {
       setError(
         err.response?.data?.message ||
           err.message ||
-          "Unable to load group details."
+          "Unable to load group details.",
       );
     } finally {
       setGroupInfoLoading(false);
     }
   };
 
+  // Add members to group
   const addGroupMembers = async ({ groupId, members }) => {
     if (!groupId || !Array.isArray(members) || !members.length) {
       return false;
@@ -967,10 +962,7 @@ function Dashboard() {
       setAddingMembers(true);
       setError("");
 
-      const res = await api.post(
-        `/groups/${groupId}/members`,
-        { members }
-      );
+      const res = await api.post(`/groups/${groupId}/members`, { members });
 
       const updatedGroup = res.data?.group;
 
@@ -988,8 +980,8 @@ function Dashboard() {
 
       setGroups((previous) =>
         previous.map((item) =>
-          getId(item) === groupId ? groupWithUnreadCount : item
-        )
+          getId(item) === groupId ? groupWithUnreadCount : item,
+        ),
       );
 
       return true;
@@ -997,9 +989,7 @@ function Dashboard() {
       console.error("Add members:", err);
 
       setError(
-        err.response?.data?.message ||
-          err.message ||
-          "Unable to add members."
+        err.response?.data?.message || err.message || "Unable to add members.",
       );
 
       return false;
@@ -1008,6 +998,7 @@ function Dashboard() {
     }
   };
 
+  // Typing indicator
   const changeMessage = (value) => {
     setNewMessage(value);
 
@@ -1042,6 +1033,7 @@ function Dashboard() {
     }, 1200);
   };
 
+  // Send text or image message
   const sendMessage = async (payload) => {
     const socket = socketRef.current || getSocket();
 
@@ -1084,17 +1076,11 @@ function Dashboard() {
         const formData = new FormData();
         formData.append("image", selectedFile);
 
-        const uploadResponse = await api.post(
-          "/upload/image",
-          formData
-        );
+        const uploadResponse = await api.post("/upload/image", formData);
 
         const uploadedImage = uploadResponse.data?.image;
 
-        if (
-          !uploadResponse.data?.success ||
-          !uploadedImage?.url
-        ) {
+        if (!uploadResponse.data?.success || !uploadedImage?.url) {
           throw new Error("Image upload failed.");
         }
 
@@ -1182,9 +1168,7 @@ function Dashboard() {
       console.error("Send message:", err);
 
       setError(
-        err.response?.data?.message ||
-          err.message ||
-          "Unable to send message."
+        err.response?.data?.message || err.message || "Unable to send message.",
       );
 
       return false;
@@ -1193,27 +1177,21 @@ function Dashboard() {
     }
   };
 
+  // Load older messages
   const loadOlder = () => {
     if (!hasMoreMessages || olderLoading || !nextCursor) return;
 
     if (selectedGroup) {
-      fetchGroupMessages(
-        getId(selectedGroup),
-        nextCursor,
-        true
-      );
+      fetchGroupMessages(getId(selectedGroup), nextCursor, true);
       return;
     }
 
     if (selectedUser) {
-      fetchMessages(
-        getId(selectedUser),
-        nextCursor,
-        true
-      );
+      fetchMessages(getId(selectedUser), nextCursor, true);
     }
   };
 
+  // Search private messages
   const searchMessages = (value) => {
     setSearchQuery(value);
     clearTimeout(searchTimer.current);
@@ -1228,24 +1206,22 @@ function Dashboard() {
       try {
         setIsSearching(true);
 
-        const res = await api.get(
-          `/messages/${getId(selectedUser)}/search`,
-          { params: { query: value.trim() } }
-        );
+        const res = await api.get(`/messages/${getId(selectedUser)}/search`, {
+          params: { query: value.trim() },
+        });
 
         setSearchResults(res.data?.messages || []);
       } catch (err) {
         console.error("Search:", err);
 
-        setError(
-          err.response?.data?.message || "Search failed."
-        );
+        setError(err.response?.data?.message || "Search failed.");
       } finally {
         setIsSearching(false);
       }
     }, 350);
   };
 
+  // Enable browser notifications
   const enableNotifications = async () => {
     const permission = await requestNotificationPermission();
 
@@ -1256,6 +1232,7 @@ function Dashboard() {
     }
   };
 
+  // Return to welcome screen
   const goBack = () => {
     setIsInfoOpen(false);
 
@@ -1274,6 +1251,7 @@ function Dashboard() {
     setHasMoreMessages(false);
   };
 
+  // Logout
   const logout = () => {
     disconnectSocket();
 
@@ -1310,7 +1288,6 @@ function Dashboard() {
       <header className="top">
         <div className="brand">
           <h2>ChatApp</h2>
-    
         </div>
 
         <div className="acts">
@@ -1335,12 +1312,7 @@ function Dashboard() {
             <span>{user?.username || "User"}</span>
           </div>
 
-          <button
-            type="button"
-            className="out"
-            onClick={logout}
-            title="Logout"
-          >
+          <button type="button" className="out" onClick={logout} title="Logout">
             <FiLogOut />
             <span>Logout</span>
           </button>
